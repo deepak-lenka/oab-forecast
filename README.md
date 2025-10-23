@@ -17,24 +17,26 @@ OAB-forecast is a generative agent that applies a systematic forecasting approac
 
 ## Quickstart in 30 sec
 
-OAB-forecast can pull a public time series dataset directly from the web and forecast it in one command. No local files, no Python script, just run it with [uvx](https://docs.astral.sh/uv/):
+**Note:** First follow the **Local Development Setup** section below to install the package locally.
+
+Once installed, OAB-forecast can pull a public time series dataset directly from the web and forecast it in one command. No local files, no Python script—run it with the CLI from your virtual environment:
 
 ```bash
 # Baseline run (uses default model: openai:gpt-4o-mini)
-uvx oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv
+oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv
 ```
 
-Want to try a different LL​M?
+Want to try a different LLM?
 
 ```bash
-uvx oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv \
+oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv \
   --llm openai:gpt-4o
 ```
 
 Have a specific question?
 
 ```bash
-uvx oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv \
+oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv \
   --llm openai:gpt-4o \
   --query "How many air passengers are expected in total in the next 12 months?"
 ```
@@ -43,16 +45,10 @@ uvx oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv \
 
 ## Installation and Setup
 
-OAB-forecast is available on PyPI as [`oabforecast`](https://pypi.org/project/oabforecast/) for Python development. Installation and setup is a simple three-step process:
+**Note:** OAB-forecast will soon be available on PyPI as [`oabforecast`](https://pypi.org/project/oabforecast/) for Python development. Once published, installation and setup will be a simple three-step process. For now, please follow the **Local Development Setup** section below.
 
-1. Install OAB-forecast by running:
-  ```bash
-  pip install oabforecast
-  ```
-  or 
-  ```bash
-  uv add oabforecast
-  ```
+1. Install OAB-forecast locally:
+   Please follow the steps in the "Local Development Setup" section below (PyPI install is not available yet).
 2. Generate an OpenAI API Key:
     1. Create an [openai](https://auth.openai.com/log-in) account.
     2. Visit the [API key](https://platform.openai.com/api-keys) page.
@@ -73,16 +69,63 @@ OAB-forecast is available on PyPI as [`oabforecast`](https://pypi.org/project/oa
    You can also do this through python:
 
    ```
-   import openai
+   import os
    os.environ["OPENAI_API_KEY"] = "your-new-secret-key"
    ```
    
 and that's it!
 
 !!! Important
-    - OAB-forecast requires Python 3.10+. Additionally, it currently may not support macOS running on Intel processors (x86_64). If you’re using this setup, you may encounter installation issues with some dependencies like PyTorch. If you need support for this architecture, please create a new issue.
+    - OAB-forecast requires Python 3.10+. Additionally, it currently may not support macOS running on Intel processors (x86_64). If you're using this setup, you may encounter installation issues with some dependencies like PyTorch. If you need support for this architecture, please create a new issue.
     - If on Windows, Python 3.10 is recommended due to some of the packages' current architecture. 
 
+
+---
+
+## Local Development Setup
+
+Since the `oabforecast` package is not yet published on PyPI, follow these steps to run the application locally:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/deepak-lenka/oab-forecast.git
+   ```
+
+2. Navigate to the oabforecast subdirectory (this is where the Python project is located):
+   ```bash
+   cd oab-forecast/oabforecast
+   ```
+
+3. Create and activate a virtual environment:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   ```
+
+4. Install the package in development mode:
+   ```bash
+   uv pip install -e .
+   ```
+   or if you don't have uv:
+   ```bash
+   pip install -e .
+   ```
+
+5. Set your OpenAI API key:
+   ```bash
+   export OPENAI_API_KEY="your-api-key"  # On Windows (PowerShell): $env:OPENAI_API_KEY="your-api-key"
+   ```
+
+6. Run the CLI:
+   ```bash
+   # Using the CLI directly
+   oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv
+
+   # Or with specific options
+   oabforecast forecast https://otexts.com/fpppy/data/AirPassengers.csv --llm openai:gpt-4o-mini
+   ```
+
+Alternatively, you can use the Python API as shown in the examples below.
 
 ---
 
@@ -252,7 +295,5 @@ You can ask other types of questions:
 3. **Stay Updated**:
     - Star the repository 
     - Watch for new releases!
-
-
 
 
